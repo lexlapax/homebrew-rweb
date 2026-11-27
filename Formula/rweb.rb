@@ -5,15 +5,15 @@ class Rweb < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/lexlapax/rweb/releases/download/v0.3.0/rweb-0.3.0-macos-arm64.tar.gz"
-      sha256 "aa13bae8d3344808d1bce0db51272222c5a0cc534006e6a467ff1600698117ef"
+      url "https://github.com/lexlapax/rweb/releases/download/v0.3.1/rweb-0.3.1-macos-arm64.tar.gz"
+      sha256 "2d284e639b09bd108841926fce23fac0b5d2199cbc6c3a459070736c4087e4b0"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/lexlapax/rweb/releases/download/v0.3.0/rweb-0.3.0-linux-x86_64.tar.gz"
-      sha256 "4fbce0720844bcf6ec0a66a54b88f8e27d9181e2f262dfc1a1c640e6b8e686e1"
+      url "https://github.com/lexlapax/rweb/releases/download/v0.3.1/rweb-0.3.1-linux-x86_64.tar.gz"
+      sha256 "88399ef9da4f5d636277f7d59505b6eee1597b09be82d0acc44ccdfc2f85bb19"
     end
   end
 
