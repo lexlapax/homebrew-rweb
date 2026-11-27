@@ -5,15 +5,15 @@ class Rweb < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/lexlapax/rweb/releases/download/v0.2.0/rweb-0.2.0-macos-arm64.tar.gz"
-      sha256 "f992b849c172f854ae53023b79683c3c0763777478e12597b92a3a9f907f5ab0"
+      url "https://github.com/lexlapax/rweb/releases/download/v0.3.0/rweb-0.3.0-macos-arm64.tar.gz"
+      sha256 "aa13bae8d3344808d1bce0db51272222c5a0cc534006e6a467ff1600698117ef"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/lexlapax/rweb/releases/download/v0.2.0/rweb-0.2.0-linux-x86_64.tar.gz"
-      sha256 "6c07756d32edfb13d8a8f1f8d0ea73d82a58ac1681a04fe2292f51cf8c6f6a27"
+      url "https://github.com/lexlapax/rweb/releases/download/v0.3.0/rweb-0.3.0-linux-x86_64.tar.gz"
+      sha256 "4fbce0720844bcf6ec0a66a54b88f8e27d9181e2f262dfc1a1c640e6b8e686e1"
     end
   end
 
@@ -35,7 +35,7 @@ class Rweb < Formula
     <<~EOS
       Run `rweb tailscale` once in a terminal: it makes its files and prints the
       `tailscale serve` line to run once, and the address to open. Stop it with Ctrl-C, then
-      `brew services start rweb` keeps it running.
+      `brew services start rweb` keeps it running. `rweb doctor` checks the setup.
       For an SSH tunnel instead, run `rweb ssh` (the user guide has a service for it).
     EOS
   end
