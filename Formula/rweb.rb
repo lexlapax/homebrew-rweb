@@ -19,7 +19,9 @@ class Rweb < Formula
 
   def install
     bin.install "rweb"
-    doc.install "README.md", "CHANGELOG.md", "docs/user-guide.md", "docs/architecture.md"
+    # The notices of the code in the binary, and the docs where README.md links to them.
+    doc.install "README.md", "CHANGELOG.md", "THIRD-PARTY-NOTICES.md"
+    (doc/"docs").install "docs/user-guide.md", "docs/architecture.md"
   end
 
   service do
