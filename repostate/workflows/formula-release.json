@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "about": "Sub-workflow for updating Formula/rweb.rb in homebrew-rweb from a signed rweb release (tools/packaging.sh VERSION -> copy Formula/rweb.rb -> brew style + brew audit --strict -> push approval).",
+  "guards": {
+    "checks": [
+      "python3 repostate/repostate.py verify"
+    ],
+    "default_approval_scope": "push"
+  },
+  "initial": "awaiting_signed_release",
+  "states": {
+    "awaiting_signed_release": {
+      "read": [
+        "AGENTS.md",
+        "README.md"
+      ],
+      "on": {
+        "FORMULA_COPIED": { "target": "formula_copied", "actions": ["record_context"] }
+      }
+    },
+    "formula_copied": {
+      "on": {
+        "BREW_AUDIT_PASSED": { "target": "awaiting_push_auth", "actions": ["record_context"] },
+        "AUDIT_FAILED": "awaiting_signed_release"
+      }
+    },
+    "awaiting_push_auth": {
+      "pause": true,
+      "on": {
+        "PUSH_APPROVED": [
+          { "guard": "has_approval_receipt", "target": "done" },
+          { "target": "awaiting_push_auth" }
+        ],
+        "CANCEL": "awaiting_signed_release"
+      }
+    },
+    "done": {
+      "terminal": true,
+      "on": {
+        "NEW_RELEASE": { "target": "awaiting_signed_release", "actions": ["clear_runtime_context"] }
+      }
+    }
+  }
+}

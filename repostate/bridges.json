@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "bridges": [
+    {
+      "id": "rweb-clone",
+      "cluster": "engineering",
+      "kind": "repo_exists",
+      "target_dir": "rweb",
+      "privacy": "general"
+    }
+  ]
+}

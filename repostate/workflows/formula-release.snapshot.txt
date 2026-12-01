@@ -1,0 +1,13 @@
+# Transition snapshot for homebrew-rweb (cluster: engineering)
+initial: awaiting_signed_release
+
+[awaiting_push_auth]
+  CANCEL: -> awaiting_signed_release
+  PUSH_APPROVED: [has_approval_receipt] -> done | -> awaiting_push_auth
+[awaiting_signed_release]
+  FORMULA_COPIED: -> formula_copied / record_context
+[done] [terminal]
+  NEW_RELEASE: -> awaiting_signed_release / clear_runtime_context
+[formula_copied]
+  AUDIT_FAILED: -> awaiting_signed_release
+  BREW_AUDIT_PASSED: -> awaiting_push_auth / record_context
