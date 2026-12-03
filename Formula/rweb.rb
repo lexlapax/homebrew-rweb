@@ -5,22 +5,22 @@ class Rweb < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/lexlapax/rweb/releases/download/v0.3.1/rweb-0.3.1-macos-arm64.tar.gz"
-      sha256 "2d284e639b09bd108841926fce23fac0b5d2199cbc6c3a459070736c4087e4b0"
+      url "https://github.com/lexlapax/rweb/releases/download/v0.4.0/rweb-0.4.0-macos-arm64.tar.gz"
+      sha256 "6fa86bdd24e151a30782258eb8d5eccc0c6da1d8eba3a48dce06ec593b5a50de"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/lexlapax/rweb/releases/download/v0.3.1/rweb-0.3.1-linux-x86_64.tar.gz"
-      sha256 "88399ef9da4f5d636277f7d59505b6eee1597b09be82d0acc44ccdfc2f85bb19"
+      url "https://github.com/lexlapax/rweb/releases/download/v0.4.0/rweb-0.4.0-linux-x86_64.tar.gz"
+      sha256 "5ab71d6392d7e313dafc56b813758ff3b1e8d975c01c8f1e58719c8838a6bb8c"
     end
   end
 
   def install
     bin.install "rweb"
     # The notices of the code in the binary, and the docs where README.md links to them.
-    doc.install "README.md", "CHANGELOG.md", "THIRD-PARTY-NOTICES.md"
+    doc.install "README.md", "CHANGELOG.md", "SECURITY.md", "THIRD-PARTY-NOTICES.md"
     (doc/"docs").install "docs/user-guide.md", "docs/architecture.md"
   end
 
