@@ -3,8 +3,8 @@ class Rweb < Formula
   homepage "https://github.com/lexlapax/rweb"
   # Archives exist for macOS on Apple silicon and Linux on x86-64. Homebrew loads a formula for every
   # platform when it taps it, so every platform has a URL, and `depends_on arch:` refuses the others.
-  url "https://github.com/lexlapax/rweb/releases/download/v0.5.0/rweb-0.5.0-macos-arm64.tar.gz"
-  sha256 "07873778fa4ecc4f291b281d6ed5a6b4211316bd35eede3124de34653ae2f1ef"
+  url "https://github.com/lexlapax/rweb/releases/download/v0.6.0/rweb-0.6.0-macos-arm64.tar.gz"
+  sha256 "adb5367fef9a0de1553171d79426961907380e5cd2c06d72f6d82070d874056c"
   license "MIT"
 
   on_macos do
@@ -14,8 +14,8 @@ class Rweb < Formula
   on_linux do
     depends_on arch: :x86_64
     on_intel do
-      url "https://github.com/lexlapax/rweb/releases/download/v0.5.0/rweb-0.5.0-linux-x86_64.tar.gz"
-      sha256 "a692d4e347330784392411fb83142929c39c078dad96a6a1f3effa1fa868bb4f"
+      url "https://github.com/lexlapax/rweb/releases/download/v0.6.0/rweb-0.6.0-linux-x86_64.tar.gz"
+      sha256 "c37be9766a8c5dbadaa55a0540b028536a8a26406c3883db6386521dcdc69d6b"
     end
   end
 
